@@ -57,7 +57,7 @@
   }
   reduced.addEventListener('change', () => { if (reduced.matches) $$('.reveal').forEach(e => e.classList.add('visible')); });
 
-  const titles = { 'Главная': 'Home', 'О компании': 'About', 'Объекты': 'Properties', 'Эксплуатация': 'Operations', 'Команда': 'Team', 'Контакты': 'Contacts', 'Документы': 'Documents', 'Политика конфиденциальности': 'Privacy policy', 'Политика cookie': 'Cookie policy', 'БЦ «Централ Сити Тауэр»': 'Central City Tower', 'Вознесенский': 'Voznesensky', 'Литис': 'Litis', 'Акадо': 'Akado' };
+  const titles = { 'Главная': 'Home', 'О компании': 'About', 'Объекты': 'Properties', 'Эксплуатация': 'Operations', 'Команда': 'Team', 'Контакты': 'Contacts', 'Документы': 'Documents', 'Политика конфиденциальности': 'Privacy policy', 'Политика cookie': 'Cookie policy', 'БЦ «Централ Сити Тауэр»': 'BC Central City Tower', 'БЦ «Вознесенский»': 'BC Voznesensky', 'БЦ «Литис»': 'BC Litis', 'Акадо': 'Akado' };
   const originalTitle = document.title;
   let properties = [], active = 0;
   function translate() {
@@ -72,7 +72,7 @@
     $('.language').textContent = lang === 'ru' ? 'EN' : 'RU';
     $('.language').setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
     const labels = {
-      '.desktop-nav': 'Main navigation', '#mobile-menu': 'Mobile navigation', '.breadcrumbs': 'Breadcrumbs', '.hero-video': 'Central City Tower, Moscow',
+      '.desktop-nav': 'Main navigation', '#mobile-menu': 'Mobile navigation', '.breadcrumbs': 'Breadcrumbs', '.hero-video': 'BC Central City Tower, Moscow',
       '.skip': 'Skip to content', '.gallery-dialog': 'Property gallery', '.gallery-close': 'Close gallery',
       '[data-gallery-prev]': 'Previous photo', '[data-gallery-next]': 'Next photo',
       '.property-tabs': 'Business centres', '.cookie-banner': 'Cookie preferences',
@@ -86,7 +86,7 @@
     $$('.brand').forEach(e => e.setAttribute('aria-label', lang === 'en' ? 'UMA Capital home' : 'UMA Capital — главная'));
     $$('[data-gallery]').forEach((e, i) => {
       if (!e.dataset.ariaRu) e.dataset.ariaRu = e.getAttribute('aria-label');
-      e.setAttribute('aria-label', lang === 'en' ? 'Open property photo ' + (i + 1) : e.dataset.ariaRu);
+      e.setAttribute('aria-label', lang === 'en' ? (e.dataset.ariaEn || 'Open property photo ' + (i + 1)) : e.dataset.ariaRu);
     });
     mapControllers.forEach(m => m.updateLanguage());
     if (properties.length) renderProperty();
@@ -126,13 +126,13 @@
     const enquiry = $('.feature-enquiry', panel);
     if (enquiry) enquiry.href = 'mailto:arenda@umacapital.ru?subject=' + encodeURIComponent('Аренда — ' + p.name);
     $('.property-tag', panel).textContent = en ? p.etag : p.tag;
-    $('h3', panel).textContent = en ? p.en : (p.slug === 'central-city-tower' ? 'БЦ «Централ Сити Тауэр»' : p.name);
+    $('h3', panel).textContent = en ? p.en : p.name;
     $('.feature-description', panel).textContent = en ? (p.featureDescriptionEn || p.euse) : (p.featureDescription || p.use);
     $('.feature-stat strong', panel).textContent = p.area;
     panel.setAttribute('aria-labelledby', 'tab-' + active);
     $$('[data-tab]').forEach(b => { const on = +b.dataset.tab === active; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
   }
-  if ($('#property-panel')) fetch(url('properties.json?v=20261103-static-feature')).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => { properties = data; renderProperty(); }).catch(() => {});
+  if ($('#property-panel')) fetch(url('properties.json?v=property-names-bc-en')).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => { properties = data; renderProperty(); }).catch(() => {});
   $$('[data-tab]').forEach(b => {
     b.addEventListener('click', () => { active = +b.dataset.tab; renderProperty(); });
     b.addEventListener('keydown', e => {
@@ -145,7 +145,15 @@
     });
   });
 
-  const thumbs = $$('[data-gallery]');
+  const galleryTriggers = $$('[data-gallery]');
+  const photosBySource = new Map();
+  galleryTriggers.forEach((trigger) => {
+    const source = trigger.dataset.gallery;
+    if (!photosBySource.has(source) || trigger.classList.contains('route-thumb')) {
+      photosBySource.set(source, trigger);
+    }
+  });
+  const thumbs = [...photosBySource.values()];
   let photo = 0, galleryReturnFocus = null;
   function renderPhoto() {
     const b = thumbs[photo], im = $('img', gallery);
@@ -153,8 +161,8 @@
     im.alt = lang === 'en' ? b.dataset.galleryLabelEn || 'Property photo ' + (photo + 1) : b.dataset.galleryLabel;
     $('.gallery-count', gallery).textContent = `${photo + 1} / ${thumbs.length}`;
   }
-  thumbs.forEach((b, i) => b.addEventListener('click', () => {
-    photo = i; galleryReturnFocus = b; renderPhoto(); gallery.showModal(); lock(); $('.gallery-close', gallery).focus();
+  galleryTriggers.forEach((b) => b.addEventListener('click', () => {
+    photo = thumbs.indexOf(photosBySource.get(b.dataset.gallery)); galleryReturnFocus = b; renderPhoto(); gallery.showModal(); lock(); $('.gallery-close', gallery).focus();
   }));
   function move(d) { if (thumbs.length) { photo = (photo + d + thumbs.length) % thumbs.length; renderPhoto(); } }
   $('.gallery-close', gallery).addEventListener('click', () => gallery.close());
