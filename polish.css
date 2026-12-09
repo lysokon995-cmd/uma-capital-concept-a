@@ -517,3 +517,60 @@ html{scroll-padding-top:110px;scrollbar-color:var(--ink) var(--paper)}
     font-size: 14px;
   }
 }
+
+.revision .akado-visual > span {
+  font-size: clamp(40px, 4.7vw, 65px);
+}
+
+.revision .akado-visual .u-mark {
+  opacity: .09;
+}
+
+/* Bring the address, phone and email hierarchy closer to the displayed labels. */
+.revision .contact-page-grid .email-panel .large-email {
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.45;
+  letter-spacing: -.025em;
+}
+
+.revision .contact-page-grid .office-panel h2 {
+  font-size: clamp(21px, 1.8vw, 29px);
+}
+
+.revision .contact-page-grid .eyebrow {
+  font-size: 13px;
+  letter-spacing: .085em;
+}
+
+.revision .contact-page-grid .office-panel > .eyebrow {
+  margin-top: 0;
+}
+
+.revision .contact-page-grid .office-panel > p:not(.eyebrow),
+.revision .contact-page-grid .email-panel > p:last-child {
+  font-size: 16px;
+}
+
+/* Balance the contact page introduction with the details block below. */
+.revision.page-contact .page-intro h1 {
+  font-size: clamp(26px, 3.05vw, 48px);
+}
+
+.revision.page-contact .page-intro .lead {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.revision.page-contact .page-intro .eyebrow {
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .revision.page-contact .page-intro .lead {
+    font-size: 16px;
+  }
+
+  .revision .contact-page-grid .office-panel h2 {
+    font-size: clamp(18px, 4.7vw, 23px);
+  }
+}

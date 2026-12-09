@@ -115,12 +115,18 @@
     const p = properties[active], panel = $('#property-panel');
     if (!p || !panel) return;
     const en = lang === 'en', im = $('.feature-image img', panel);
-    im.src = url('assets/' + p.img + '.jpg');
-    if (p.image) {
-      im.src = url(p.image.src);
-      im.srcset = p.image.variants.map(v => url(v.src) + ' ' + v.width + 'w').join(', ');
-      im.width = p.image.width; im.height = p.image.height;
-    } else im.removeAttribute('srcset');
+    if (im.dataset.propertyImage !== p.slug) {
+      if (p.image) {
+        im.srcset = p.image.variants.map(v => url(v.src) + ' ' + v.width + 'w').join(', ');
+        im.src = url(p.image.src);
+        im.width = p.image.width;
+        im.height = p.image.height;
+      } else {
+        im.removeAttribute('srcset');
+        im.src = url('assets/' + p.img + '.jpg');
+      }
+      im.dataset.propertyImage = p.slug;
+    }
     im.alt = en ? p.en : p.name;
     $('.feature-link', panel).href = url('properties/' + p.slug + '/');
     const enquiry = $('.feature-enquiry', panel);
@@ -132,7 +138,7 @@
     panel.setAttribute('aria-labelledby', 'tab-' + active);
     $$('[data-tab]').forEach(b => { const on = +b.dataset.tab === active; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
   }
-  if ($('#property-panel')) fetch(url('properties.json?v=property-names-bc-en')).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => { properties = data; renderProperty(); }).catch(() => {});
+  if ($('#property-panel')) fetch(url('properties.json?v=stable-media')).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => { properties = data; renderProperty(); }).catch(() => {});
   $$('[data-tab]').forEach(b => {
     b.addEventListener('click', () => { active = +b.dataset.tab; renderProperty(); });
     b.addEventListener('keydown', e => {
