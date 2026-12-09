@@ -204,7 +204,7 @@ html{scroll-padding-top:110px;scrollbar-color:var(--ink) var(--paper)}
 /* The full image uses its own dimensions; a small source is never stretched. */
 .revision .gallery-dialog{display:none;align-items:center;justify-content:center;width:calc(100vw - 56px);max-width:1600px;height:calc(100dvh - 56px);max-height:1000px;overflow:hidden;padding:30px 34px 78px;background:var(--ink);color:var(--paper)}
 .revision .gallery-dialog[open]{display:flex}
-.revision .gallery-dialog>img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.revision .gallery-dialog>img{width:100%;height:100%;min-width:0;object-fit:contain;display:block}
 .revision .gallery-close{display:grid;place-items:center;right:16px;top:16px;width:44px;height:44px;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--paper)}
 .revision .gallery-controls{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--paper);color:var(--ink);display:flex;gap:22px;align-items:center;padding:8px 12px;white-space:nowrap}
 .revision .gallery-controls button{width:40px;height:40px;font-size:22px}
@@ -323,7 +323,6 @@ html{scroll-padding-top:110px;scrollbar-color:var(--ink) var(--paper)}
 @media(max-width:767px){.revision.page-privacy h1{font-size:clamp(25px,7vw,40px)}}
 @media(min-width:768px) and (max-width:1000px){.page-team .intro-grid{grid-template-columns:1fr;gap:22px}.page-team .intro-grid .lead{max-width:65ch}}
 .revision .gallery-count-2 .gallery-thumb:first-child{grid-column:auto;grid-row:auto}
-.revision .gallery-dialog>img[src*="central-river-"]{max-width:min(100%,960px)}
 .revision .route-photos{max-width:570px}
 
 /* Section names preserve a clear heading hierarchy for assistive technology. */
